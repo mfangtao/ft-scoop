@@ -6,11 +6,17 @@
   "url": "https://github.com/mfangtao/ft-lang/releases/download/v1.4.6/ft-portable.zip",
   "hash": "63095cec97f695be9ad6f1d0938177a002ff8e2b95c1f3b1e821d60f652c8a2f",
   "extract_dir": "",
+  "pre_install": [
+    "$py = (Get-Command python -ErrorAction SilentlyContinue).Source",
+    "if (-not $py) { $py = (Get-Command py -ErrorAction SilentlyContinue).Source }",
+    "if (-not $py) { Write-Host 'WARNING: python not on PATH' }",
+    "@(",
+    "  '@echo off'",
+    "  \"`\"$py`\" `\"%~dp0ft.pyz`\" %*\"",
+    ") | Set-Content -Path \"$dir\\ft.cmd\" -Encoding ASCII"
+  ],
   "bin": [
-    [
-      "ft.pyz",
-      "ft"
-    ]
+    ["ft.cmd", "ft"]
   ],
   "suggest": {
     "Python": "python"
@@ -26,7 +32,7 @@
   },
   "notes": [
     "FT language 1.4.6 — requires Python 3.11+ on PATH",
-    "ft is a Python zipapp; ensure `python` is available",
+    "ft is a Python zipapp (ft.cmd wrapper); ensure `python` is available",
     "Docs: https://mfangtao.github.io/ft-lang/"
   ]
 }
